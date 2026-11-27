@@ -21,9 +21,9 @@
     unit   needs no log: runs test.ps1.
   Exit code 1 when any check fails; otherwise prints "All checks passed."
 .EXAMPLE
-  ./check.ps1 -Log C:\...\nuclear-nightmare\dumps\v8.2.3-build26601774\whistlemute\match.log -Scenario match
-  ./check.ps1 -Log C:\...\dumps\v8.2.3-build26601774\pair\wm-listen-<time>.host.UE4SS.log -Scenario pair-listen -WavDir C:\...\dumps\v8.2.3-build26601774\pair\wm-listen-<time>-wav
-  ./check.ps1 -Instance C:\...\nuclear-nightmare\game-instances\v8.2.3-build26601774 -Scenario hand
+  ./check.ps1 -Log C:\...\nuclear-nightmare\dumps\v8.3-build26967657\whistlemute\match.log -Scenario match
+  ./check.ps1 -Log C:\...\dumps\v8.3-build26967657\pair\wm-listen-<time>.host.UE4SS.log -Scenario pair-listen -WavDir C:\...\dumps\v8.3-build26967657\pair\wm-listen-<time>-wav
+  ./check.ps1 -Instance C:\...\nuclear-nightmare\game-instances\v8.3-build26967657 -Scenario hand
 #>
 param(
     [string] $Instance,

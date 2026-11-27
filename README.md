@@ -28,8 +28,8 @@ Log lines (`[WhistleMute]` in `UE4SS.log`):
 ## Install
 
 ```powershell
-./deploy.ps1 -Instance C:\...\nuclear-nightmare\game-instances\v8.2.3-build26601774           # install
-./deploy.ps1 -Instance C:\...\nuclear-nightmare\game-instances\v8.2.3-build26601774 -Remove   # uninstall
+./deploy.ps1 -Instance C:\...\nuclear-nightmare\game-instances\v8.3-build26967657           # install
+./deploy.ps1 -Instance C:\...\nuclear-nightmare\game-instances\v8.3-build26967657 -Remove   # uninstall
 ```
 
 `deploy.ps1` puts `Mods/WhistleMute/{mod.json, Scripts/main.lua, Scripts/mute.lua}` in the copy and the line
@@ -50,7 +50,7 @@ PowerShell 21 + 45 + 35 + 62 + 13.
 One launch, host only, Tower Island (the routine map), and with the game's sound on:
 
 ```powershell
-./run.ps1 -Instance C:\...\nuclear-nightmare\game-instances\v8.2.3-build26601774
+./run.ps1 -Instance C:\...\nuclear-nightmare\game-instances\v8.3-build26967657
 ```
 
 It deploys with the test driver `WhistleMuteDriver` (its `mods.txt` line just above the mod's), launches through
@@ -141,14 +141,21 @@ A hand check without the driver: play with the mod deployed, then
 mod to V8.3 on evidence from the dumps and the pak instead of a game run (the host `match` run was parked while the
 user's game held the host). What was checked, in the workspace:
 
-- The mod only sets `/Game/Sounds/Whistle01`'s `Volume` to 0 in UE4SS's LoadMap post-hook (`Scripts/main.lua:5-6`,
-  `:47-52`); it hooks no game Blueprint function.
-- The whistle call in `BP_FirstPersonCharacter_C` is the same line in both builds:
-  `UGameplayStatics::PlaySoundAtLocation(this, ... Whistle01.Whistle01 ..., ATT_Generators ...)` at
-  `dumps/v8.2.3-build26601774/decompiled/.../BP_FirstPersonCharacter_C.cpp:11712` and
-  `dumps/v8.3-build26967657/decompiled/.../BP_FirstPersonCharacter_C.cpp:11015`; its surrounding lines are identical
-  once 3+-digit numbers (ubergraph offsets) are stripped.
-- `WhistleServer` (NetServer) and `WhistleALL` (NetMulticast) are the same in both builds modulo ubergraph offsets.
+- The mod only sets `/Game/Sounds/Whistle01`'s `Volume` to 0 (`Scripts/main.lua:51-55`, `game.setVolume`) from
+  UE4SS's LoadMap post-hook (`:78-81`, `RegisterLoadMapPostHook`); it hooks no game Blueprint function.
+- Files are `dumps/<copy>/decompiled/NuclearNightmare/Content/FirstPerson/Blueprints/BP_FirstPersonCharacter_C.cpp`,
+  with `<copy>` `v8.2.3-build26601774` (D823) and `v8.3-build26967657` (D83). It is the only decompiled file that
+  references `Whistle01` in either build (`grep -rl Whistle01 dumps/<copy>/decompiled`).
+- The whistle call `UGameplayStatics::PlaySoundAtLocation(this, ... Whistle01.Whistle01 ..., ATT_Generators ...)` is
+  character-for-character the same line in both builds (D823 `:11712`, D83 `:11015`). Its surrounding lines (3
+  either side) are identical once 3+-digit numbers (ubergraph offsets) are stripped; the stripping applies only to
+  those surrounding lines.
+- `WhistleServer` (NetServer) and `WhistleALL` (NetMulticast) are the same in both builds modulo ubergraph offsets
+  (D823 `:27075`, `:27083`; D83 `:26823`, `:26831`).
+- V8.3's match object dump (`dumps/v8.3-build26967657/match/UE4SS_ObjectDump.txt`) lists
+  `SoundWave /Game/Sounds/Whistle01.Whistle01`, and the watch-list diff
+  (`dumps/v8.3-build26967657/diff-v8.2.3-build26601774-match-to-match.md`) reports `SoundWave` `Volume` OK
+  (`Float @ 0x374` in both), `WhistleServer()` and `WhistleALL()` OK, and `/Game/Sounds/Whistle01` OK.
 - `NuclearNightmare/Content/Sounds/Whistle01.uasset`, `.uexp` and `.ubulk` are listed in V8.3's
   `NuclearNightmare-Windows.pak` (`tools/repak/repak.exe list`).
 - The engine changelist is unchanged: 44394996 (`tools/engine-cl.ps1` on the V8.3 copy).

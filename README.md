@@ -1,11 +1,12 @@
 # WhistleMute
 
-A client mod for Nuclear Nightmare (V8.2.3, build 26601774; UE4SS `v3.0.1-1181-g83330635`): the whistle emote is
+A client mod for Nuclear Nightmare (V8.3, build 26967657; UE4SS `v3.0.1-1181-g83330635`): the whistle emote is
 silent for the player who has it, from anyone. Other players hear everything as before. Standalone (no Nucleus) and
 ships no asset. Spec: `_bmad-output/specs/spec-small-mods-v1/` in the workspace (story 1, CAP-1 and CAP-3).
 
-**Status: offline tests pass; in-game check passed on V8.2.3 (2026-11-12, below).** The two-player check of
-another player's whistle (open question 3) is scripted (`wm-listen`, below) but not yet run. License: MIT (`LICENSE`);
+**Status: offline tests pass; in-game check passed on V8.2.3 (2026-11-12, below); V8.3 by paper re-verification
+(2026-11-27, below).** The two-player check of another player's whistle (open question 3) is scripted (`wm-listen`,
+below) but not yet run. License: MIT (`LICENSE`);
 changes: `CHANGELOG.md`; `build.ps1` stages the release package for the workspace's `tools/release/release.ps1`.
 
 ## How it works
@@ -135,6 +136,25 @@ A hand check without the driver: play with the mod deployed, then
 `./check.ps1 -Instance <copy> -Scenario hand` (loaded once, at least one `MUTED`, no `WARN`, no script error).
 
 ### Results
+
+**2026-11-27, V8.3 (build 26967657): paper re-verification, no run (user decision).** The user approved moving the
+mod to V8.3 on evidence from the dumps and the pak instead of a game run (the host `match` run was parked while the
+user's game held the host). What was checked, in the workspace:
+
+- The mod only sets `/Game/Sounds/Whistle01`'s `Volume` to 0 in UE4SS's LoadMap post-hook (`Scripts/main.lua:5-6`,
+  `:47-52`); it hooks no game Blueprint function.
+- The whistle call in `BP_FirstPersonCharacter_C` is the same line in both builds:
+  `UGameplayStatics::PlaySoundAtLocation(this, ... Whistle01.Whistle01 ..., ATT_Generators ...)` at
+  `dumps/v8.2.3-build26601774/decompiled/.../BP_FirstPersonCharacter_C.cpp:11712` and
+  `dumps/v8.3-build26967657/decompiled/.../BP_FirstPersonCharacter_C.cpp:11015`; its surrounding lines are identical
+  once 3+-digit numbers (ubergraph offsets) are stripped.
+- `WhistleServer` (NetServer) and `WhistleALL` (NetMulticast) are the same in both builds modulo ubergraph offsets.
+- `NuclearNightmare/Content/Sounds/Whistle01.uasset`, `.uexp` and `.ubulk` are listed in V8.3's
+  `NuclearNightmare-Windows.pak` (`tools/repak/repak.exe list`).
+- The engine changelist is unchanged: 44394996 (`tools/engine-cl.ps1` on the V8.3 copy).
+
+The same evidence is in the workspace's `docs/v8.3-impact.md` (F3). The V8.2.3 run below remains the last in-game
+result.
 
 **2026-11-12, V8.2.3 (build 26601774), copy `game-instances/v8.2.3-build26601774`: PASS.** `./run.ps1`, scenario
 `match` on Tower Island (`SmallMap?listen`, host only), 70 s; the driver logged `END result=PASS checks=13

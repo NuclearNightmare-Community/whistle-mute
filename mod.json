@@ -4,7 +4,7 @@
   "displayName": "Whistle Emote Mute",
   "description": "Silences the whistle emote for you, from any player (others still get to be annoyed by it).",
   "categories": ["audio", "qol"],
-  "version": "0.2.1",
+  "version": "0.2.2",
   "scope": "client",
   "game": { "version": "V8.3", "build": "26967657" },
   "ue4ss": "v3.0.1-1181-g83330635",

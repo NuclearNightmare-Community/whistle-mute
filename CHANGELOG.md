@@ -2,6 +2,16 @@
 
 All notable changes to WhistleMute are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.2.2] - 2026-11-27
+
+Game: Nuclear Nightmare V8.3 (build 26967657). UE4SS: v3.0.1-1181-g83330635. Standalone: doesn't need Nucleus.
+
+For players: made for game V8.3; nothing else changes.
+
+### Changed
+
+- Made for V8.3 (build 26967657): re-verified on paper from the V8.3 dumps and decompile, no game run (user decision; game update V8.3 story 8, evidence in `README.md`); the unit tests' pins and the examples move with it. No other change.
+
 ## [0.2.1] - 2026-11-20
 
 - Catalog listing: the display name "Whistle Emote Mute", a description and categories.

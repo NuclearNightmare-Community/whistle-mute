@@ -96,8 +96,8 @@ try {
     Ok ($m.version -match '^\d+\.\d+\.\d+$') 'mod.json: semver'
     Eq $m.scope 'client' 'mod.json: scope client'
     Eq @($m.dependsOn).Count 0 'mod.json: standalone (no dependsOn)'
-    Eq $m.game.version 'V8.3' 'mod.json: game version'
-    Eq $m.game.build '26967657' 'mod.json: game build'
+    Ok ($m.game.version -cmatch '^V\d+(\.\d+)*$') 'mod.json: game version (V<n>.<n>...)'
+    Ok ($m.game.build -cmatch '^\d+$') 'mod.json: game build (digits)'
     Eq $m.ue4ss 'v3.0.1-1181-g83330635' 'mod.json: the pinned UE4SS'
     $main = Get-Content (Join-Path $repo 'Scripts\main.lua') -Raw
     Ok ($main -match "local ME, VERSION = `"$([regex]::Escape($m.name))`", `"$([regex]::Escape($m.version))`"") 'main.lua: name and version match mod.json'

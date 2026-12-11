@@ -6,7 +6,7 @@ All notable changes to WhistleMute are recorded here. The format follows [Keep a
 
 ### Verified
 
-- Re-verified on V8.3.6 (build 27286658, 2026-12-10; game update V8.3.6 story 3): offline tests only: its runner has no VM target, so the match scenario still needs one host run. `mod.json` `game` names V8.3.6 and 27286658. For players: none.
+- NOT verified on V8.3.6 (build 27286658, 2026-12-10; game update V8.3.6 story 3): its runner has no VM target, so the match scenario needs one host run; the offline tests were not a pass (21 checks fail on stale pins, the same 21 as on main). `mod.json` `game` names V8.3.6 and 27286658 on this branch only; do not merge before the host run passes. For players: none.
 
 ## [0.3.0] - 2026-12-10
 

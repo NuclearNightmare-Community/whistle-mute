@@ -4,6 +4,8 @@ All notable changes to WhistleMute are recorded here. The format follows [Keep a
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-11
+
 ### Verified
 
 - Re-verified on V8.3.6 (build 27286658, 2026-12-10; game update V8.3.6 story 3): the match scenario on the host (its runner has no VM target; all checks passed, the muted whistle 10.2 dB below stock), Tower Island. `mod.json` `game` names V8.3.6 and 27286658. For players: none.

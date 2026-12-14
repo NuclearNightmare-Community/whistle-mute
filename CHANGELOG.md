@@ -8,6 +8,7 @@ All notable changes to WhistleMute are recorded here. The format follows [Keep a
 
 ### Verified
 
+- Re-verified on V8.3.7 (build 27332074, 2026-12-13; game update V8.3.7 story 3): the match scenario on the host (through the host lock); Tower Island. `mod.json` `game` names V8.3.7 and 27332074. For players: none.
 - Re-verified on V8.3.6 (build 27286658, 2026-12-10; game update V8.3.6 story 3): the match scenario on the host (its runner has no VM target; all checks passed, the muted whistle 10.2 dB below stock), Tower Island. `mod.json` `game` names V8.3.6 and 27286658. For players: none.
 
 ### Changed
@@ -20,6 +21,7 @@ Game: Nuclear Nightmare V8.3.5 (build 27253792). UE4SS: v3.0.1-1181-g83330635.
 
 ### Verified
 
+- Re-verified on V8.3.7 (build 27332074, 2026-12-13; game update V8.3.7 story 3): the match scenario on the host (through the host lock); Tower Island. `mod.json` `game` names V8.3.7 and 27332074. For players: none.
 - Re-verified on V8.3.5 (build 27253792, 2026-12-10; game-update V8.3.5 story 3): the match scenario on the host (its runner has no VM target; 13 of 13); Tower Island. `mod.json` `game` names V8.3.5 and 27253792. For players: none.
 - Re-verified on V8.3.4 (build 27195472, 2026-12-08; game-update V8.3.4 story 3): the match scenario on the host (its runner has no VM target; first run failed one audio check, the rerun passed 13 of 13); Tower Island. `mod.json` `game` names V8.3.4 and 27195472. For players: none.
 

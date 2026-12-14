@@ -4,6 +4,10 @@ All notable changes to WhistleMute are recorded here. The format follows [Keep a
 
 ## [Unreleased]
 
+### Changed
+
+- Tests: `run.ps1` takes the test driver out of the game copy when the run ends, pass or fail (a plain `deploy.ps1` after the game closes and the log and recordings are copied out). A WhistleMuteDriver left enabled sent the host to the menu while a later pair run's lobby was open and failed every pair run after it (2026-12-13/14). For players: none.
+
 ### Verified
 
 - Re-verified on V8.3.7 (build 27332074, 2026-12-13; game update V8.3.7 story 3): the match scenario on the host (through the host lock); Tower Island. `mod.json` `game` names V8.3.7 and 27332074. For players: none.

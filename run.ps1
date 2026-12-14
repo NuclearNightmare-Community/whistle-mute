@@ -75,6 +75,39 @@ function Invoke-Request([string] $cmd) {
     } else { Write-Host "  unknown request: $cmd" }
 }
 
+$kept = Join-Path $outDir "$logBase.log"
+$wavOut = Join-Path $outDir "$logBase-wav"
+
+# Copies the log and this run's recordings out of the copy. The recordings are in the driver's folder, so this runs
+# before Clear-Driver.
+function Save-Artifacts {
+    if (Test-Path $log) { Copy-Item $log $kept -Force } else { Write-Host "No UE4SS.log at $log" }
+    # The recordings: written by StopRecordingOutput to the driver's folder (an absolute path), or, if the engine put them
+    # under the project's Saved folder instead, the copy's _userdir (launch.ps1's -userdir). Only this run's files.
+    Remove-Item $wavOut -Recurse -Force -ErrorAction SilentlyContinue
+    New-Item -ItemType Directory -Force $wavOut | Out-Null
+    $wavDirs = @($scripts, (Join-Path $inst '_userdir\Saved\BouncedWavFiles'), (Join-Path $inst 'NuclearNightmare\Saved\BouncedWavFiles'))
+    foreach ($d in $wavDirs) {
+        if (-not (Test-Path $d)) { continue }
+        Get-ChildItem $d -Filter 'whistle-*.wav' -File | Where-Object { $_.LastWriteTime -ge $started } | ForEach-Object {
+            Copy-Item $_.FullName (Join-Path $wavOut $_.Name) -Force
+            Write-Host "  recording $($_.Name) ($($_.Length) bytes) from $d"
+        }
+    }
+}
+
+# The driver (and the mod's own files) back to a plain install: deploy.ps1 without -Test, in its own pwsh (it exits 1
+# when it refuses), run after the game is closed, pass or fail. A WhistleMuteDriver left enabled in the copy sent the
+# host to the menu ~40 s after a pair run's lobby opened and failed every pair run after it (2026-12-13/14), and
+# tools/run-guard now refuses a run while one is enabled.
+function Clear-Driver {
+    try {
+        $out = & pwsh -NoProfile -NonInteractive -File (Join-Path $here 'deploy.ps1') -Instance $inst 2>&1 | Out-String
+        if ($LASTEXITCODE -ne 0) { Write-Warning "clearing $driver failed (deploy.ps1 exit $LASTEXITCODE); clear it with: & '$(Join-Path $here 'deploy.ps1')' -Instance '$inst' -Remove`n$out" }
+        else { Write-Host "$driver cleared (deploy.ps1 without -Test)." }
+    } catch { Write-Warning "clearing $driver failed: $_" }
+}
+
 $sw = [Diagnostics.Stopwatch]::StartNew()
 $result = 'not started'
 $started = Get-Date
@@ -111,23 +144,10 @@ try {
 } finally {
     Write-Host ("Run {0} after {1:N0} s." -f $result, $sw.Elapsed.TotalSeconds)
     Start-Sleep -Seconds 2
-    Stop-Game
+    try { Stop-Game } catch { Write-Warning "closing the game failed: $_" }
+    try { Save-Artifacts } catch { Write-Warning "saving the log and recordings failed: $_" }
+    Clear-Driver
 }
 
-$kept = Join-Path $outDir "$logBase.log"
-if (Test-Path $log) { Copy-Item $log $kept -Force } else { Write-Host "No UE4SS.log at $log" }
-# The recordings: written by StopRecordingOutput to the driver's folder (an absolute path), or, if the engine put them
-# under the project's Saved folder instead, the copy's _userdir (launch.ps1's -userdir). Only this run's files.
-$wavOut = Join-Path $outDir "$logBase-wav"
-Remove-Item $wavOut -Recurse -Force -ErrorAction SilentlyContinue
-New-Item -ItemType Directory -Force $wavOut | Out-Null
-$wavDirs = @($scripts, (Join-Path $inst '_userdir\Saved\BouncedWavFiles'), (Join-Path $inst 'NuclearNightmare\Saved\BouncedWavFiles'))
-foreach ($d in $wavDirs) {
-    if (-not (Test-Path $d)) { continue }
-    Get-ChildItem $d -Filter 'whistle-*.wav' -File | Where-Object { $_.LastWriteTime -ge $started } | ForEach-Object {
-        Copy-Item $_.FullName (Join-Path $wavOut $_.Name) -Force
-        Write-Host "  recording $($_.Name) ($($_.Length) bytes) from $d"
-    }
-}
 & pwsh -NoProfile -NonInteractive -File (Join-Path $here 'check.ps1') -Log $kept -Scenario $Scenario -WavDir $wavOut
 exit $LASTEXITCODE

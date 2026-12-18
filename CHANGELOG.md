@@ -4,6 +4,8 @@ All notable changes to WhistleMute are recorded here. The format follows [Keep a
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-18
+
 ### Verified
 
 - Re-verified on V8.3.8 (build 27470737, 2026-12-18; game update V8.3.8 story 4): the match scenario on the host; Tower Island. `mod.json` `game` names V8.3.8 and 27470737. For players: none.

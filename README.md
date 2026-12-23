@@ -2,7 +2,7 @@
 
 A client mod for Nuclear Nightmare (V8.3, build 26967657; UE4SS `v3.0.1-1181-g83330635`): the whistle emote is
 silent for the player who has it, from anyone. Other players hear everything as before. Standalone (no Nucleus) and
-ships no asset. Spec: `_bmad-output/specs/spec-small-mods-v1/` in the workspace (story 1, CAP-1 and CAP-3).
+ships no asset. Spec: `_bmad-output/initiative-nuclear-nightmare/tickets/epic-small-mods-v1/` in the workspace (story 1, CAP-1 and CAP-3).
 
 **Status: offline tests pass; in-game check passed on V8.2.3 (2026-11-12, below); V8.3 by paper re-verification
 (2026-11-27, below).** The two-player check of another player's whistle (open question 3) is scripted (`wm-listen`,
